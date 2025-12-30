@@ -11,11 +11,11 @@ func main() {
 	fmt.Println(whatToSay)
 	i = 7
 	fmt.Println("i is set to", i)
-	whatWasSaid := saySomething()
+	whatWasSaid, theOtherThing := saySomething()
 
-	fmt.Println("The function returned", whatWasSaid)
+	fmt.Println("The function returned", whatWasSaid, theOtherThing)
 }
 
-func saySomething() string {
-	return "something"
+func saySomething() (string, string) {
+	return "something", "else"
 }
