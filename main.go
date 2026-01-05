@@ -2,28 +2,32 @@ package main
 
 import (
 	"log"
-	"time"
 )
 
 
-type User struct {
+type myStruct struct {
 	FirstName string
-	LastName string
-	PhoneNumber string
-	Age int
-	Birthdate time.Time
+
 }
 
-var Special string
+//reciever
+func (m *myStruct) printFirstName() string {
+	return m.FirstName
+}
+
+
 
 func main() {
-	user := User {
-		FirstName: "Trevor",
-		LastName: "Rivers",
-		PhoneNumber: "5555555",
-	}
+ var myVar myStruct
+ myVar.FirstName = "John"
 
-	log.Println(user.FirstName, user.Birthdate)
+ myVar2 := myStruct {
+	FirstName:"Mary",
+ }
+
+ log.Println("myVar is set to ", myVar.FirstName)
+ log.Println("myVar is set to ", myVar.printFirstName())
+ log.Println("myVar2 is set to ", myVar2.FirstName)
 }
 
 
