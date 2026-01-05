@@ -1,18 +1,33 @@
 package main
 
-import "log"
+import (
+	"log"
+	"time"
+)
 
-func main() {
-	var myString string
-	myString = "Green"
+var s = "seven"
 
-	log.Println("myString is set to", myString)
-	changeUsingPointer(&myString)
-	log.Println("after func call myString is set to", myString)
+type User struct {
+	FirstName string
+	LastName string
+	PhoneNumber string
+	Age int
+	Birthdate time.Time
 }
 
-func changeUsingPointer(s *string) {
-	log.Println("s is set to", s)
-	newValue := "Red"
-	*s = newValue
+func main() {
+	var s2 = "six"
+
+	s := "eight"
+
+	log.Println("s is",s)
+	log.Println("s2 is", s2)
+
+	saySomething("xxx")
+}
+
+func saySomething(s3 string) (string, string) {
+	//variable shadowing
+	log.Println("s from the saySomething func is", s)
+	return s3, "World"
 }

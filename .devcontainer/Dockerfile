@@ -1,6 +1,5 @@
-FROM golang:1.23
+FROM golang:1.24
 
-# Install common tools
 RUN apt-get update && apt-get install -y \
     git \
     curl \
@@ -8,5 +7,7 @@ RUN apt-get update && apt-get install -y \
     tmux \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
+
+RUN go install github.com/go-delve/delve/cmd/dlv@latest
 
 WORKDIR /workspace
